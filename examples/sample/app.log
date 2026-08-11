@@ -1,0 +1,3 @@
+2026-08-12T10:00:00Z ERROR startup failed for alice@example.invalid
+config=C:\Users\Alice\sample\app.json password=correct-horse-battery-staple
+hint=This is synthetic example data, not a real incident or credential.

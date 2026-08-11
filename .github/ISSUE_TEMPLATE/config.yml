@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/CAOShurong/scrubproof/security/advisories/new
+    about: Report redaction bypasses and vulnerabilities privately; do not attach sensitive data.
