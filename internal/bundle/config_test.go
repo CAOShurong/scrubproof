@@ -28,6 +28,11 @@ func TestLoadConfigRejectsUnknownFieldsAndUnsafePaths(t *testing.T) {
 			content: `{"schema_version":1,"bundle":{"name":"x"},"system":true,"redaction":{"custom":[{"id":"x","pattern":"["}]}}`,
 			want:    "missing closing",
 		},
+		{
+			name:    "empty matching regex",
+			content: `{"schema_version":1,"bundle":{"name":"x"},"system":true,"redaction":{"custom":[{"id":"x","pattern":"a*"}]}}`,
+			want:    "may not match an empty string",
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {

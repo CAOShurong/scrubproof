@@ -239,6 +239,9 @@ func validateManifest(manifest Manifest) error {
 	if manifest.Limits.MaxFileBytes <= 0 || manifest.Limits.MaxTotalBytes <= 0 || manifest.Limits.MaxFileBytes > manifest.Limits.MaxTotalBytes {
 		return errors.New("manifest limits are invalid")
 	}
+	if len(manifest.Files) == 0 {
+		return errors.New("manifest declares no evidence files")
+	}
 	if !sort.StringsAreSorted(manifest.RedactionRules) {
 		return errors.New("manifest redaction_rules are not sorted")
 	}

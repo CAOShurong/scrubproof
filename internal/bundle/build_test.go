@@ -134,8 +134,16 @@ func TestVerifyRejectsChangedArchiveAndUndeclaredEntry(t *testing.T) {
 	if err := os.WriteFile(changed, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := Verify(changed, original+".sha256"); err == nil || !strings.Contains(err.Error(), "filename does not match") {
-		t.Fatalf("expected sidecar filename failure, got %v", err)
+	originalHash, err := hashFile(original)
+	if err != nil {
+		t.Fatal(err)
+	}
+	changedSidecar := changed + ".sha256"
+	if err := os.WriteFile(changedSidecar, []byte(originalHash+"  changed.zip\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Verify(changed, changedSidecar); err == nil || !strings.Contains(err.Error(), "does not match checksum") {
+		t.Fatalf("expected sidecar checksum failure, got %v", err)
 	}
 
 	undeclared := filepath.Join(dir, "undeclared.zip")

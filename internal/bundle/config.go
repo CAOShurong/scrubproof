@@ -61,6 +61,13 @@ func LoadConfig(configPath string) (Config, error) {
 		return Config{}, fmt.Errorf("open config: %w", err)
 	}
 	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		return Config{}, fmt.Errorf("inspect config: %w", err)
+	}
+	if info.Size() > maxConfigBytes {
+		return Config{}, fmt.Errorf("config exceeds %d bytes", maxConfigBytes)
+	}
 
 	decoder := json.NewDecoder(io.LimitReader(f, maxConfigBytes+1))
 	decoder.DisallowUnknownFields()
@@ -167,8 +174,12 @@ func (cfg Config) Validate() error {
 		if rule.Pattern == "" {
 			return fmt.Errorf("redaction.custom[%d].pattern is required", i)
 		}
-		if _, err := regexp.Compile(rule.Pattern); err != nil {
+		compiled, err := regexp.Compile(rule.Pattern)
+		if err != nil {
 			return fmt.Errorf("redaction.custom[%d].pattern: %w", i, err)
+		}
+		if compiled.MatchString("") {
+			return fmt.Errorf("redaction.custom[%d].pattern may not match an empty string", i)
 		}
 	}
 	return nil
