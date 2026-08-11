@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "bundle": {
+    "name": "sample-support",
+    "max_file_bytes": 1048576,
+    "max_total_bytes": 2097152
+  },
+  "files": [
+    {"source": "app.log", "as": "logs/app.log"}
+  ],
+  "environment": ["SCRUBPROOF_SAMPLE_MODE"],
+  "system": true,
+  "redaction": {
+    "emails": true,
+    "ip_addresses": false
+  }
+}

@@ -1,0 +1,6 @@
+/dist/
+/scrubproof
+/scrubproof.exe
+*.zip
+*.zip.sha256
+!examples/**/*.zip
